@@ -266,6 +266,9 @@ public final class OcaBrokerChannelManager: Sendable {
         
       case "list":
         await broker.reenumerateRegisteredDevices()
+      case "refresh":
+        // DNS-SD doesn't say when a service it has reported changes address
+        await broker.refreshBrowsing()
       default:
         throw FlutterSwiftError.methodNotImplemented
       }

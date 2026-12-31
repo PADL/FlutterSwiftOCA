@@ -264,6 +264,7 @@ Other service types, including UDP and secure types, have no URL.
   * `connect`, argument is the device identifier — registers the device's channels, then connects it. The channels are in place before the connection is made, so Dart can bind to them and observe the connection state transitions.
   * `disconnect`, argument is the device identifier — disposes the device's channels and disconnects it
   * `list`, argument ignored — re-emits an `added` event for every device already known to the broker, for a Dart side that bound to the event channel late
+  * `refresh`, argument ignored — browses for every device afresh, emitting an `updated` or `added` event for each one found. DNS-SD does not say when a service it has already reported changes address, so call this when a device can no longer be reached at the one it had.
 * Any other method is reported as not implemented
 
 ### Application lifecycle
